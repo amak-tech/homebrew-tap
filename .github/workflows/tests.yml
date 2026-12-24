@@ -36,7 +36,14 @@ jobs:
 
       - run: brew test-bot --only-setup
 
-      - run: brew test-bot --only-tap-syntax
+      # Style checks cover the same Ruby source on every OS and stall on Intel macOS runners.
+      - run: brew style amak-tech/tap
+        if: runner.os == 'Linux'
+        timeout-minutes: 5
+
+      - run: brew readall --aliases --os=all --arch=all amak-tech/tap
+
+      - run: brew audit --except=installed --tap=amak-tech/tap
 
       - name: Install and test the published CLI
         if: github.event_name == 'push'
