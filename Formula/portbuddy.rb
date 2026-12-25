@@ -2,23 +2,23 @@ class Portbuddy < Formula
   desc "Tool to share a port opened on the local host to the public network"
   homepage "https://portbuddy.dev"
 
-  release_url = "https://github.com/amak-tech/port-buddy/releases/download/1.0.19"
+  release_url = "https://github.com/amak-tech/port-buddy/releases/download/1.0.20"
 
   if OS.mac?
     if Hardware::CPU.intel?
       url "#{release_url}/portbuddy-macos-x64"
-      sha256 "bd64c6e68abe8edcce50758b288860cb4c9e22371cf5db2a3f3c5179f37af727"
+      sha256 "d8ded300f0a6233dc8bb375446ddfcf96b377d03c740af18d4c8405e35507f39"
     elsif Hardware::CPU.arm?
       url "#{release_url}/portbuddy-macos-arm64"
-      sha256 "1359371f388e9e29781080a17b13a0815aa4f81a3027a41a4ee28c63f1249dc1"
+      sha256 "7a952e684558e2faece40fc79f2c64b59741763d6094fca2899684ce54c40949"
     end
   elsif OS.linux?
     if Hardware::CPU.intel?
       url "#{release_url}/portbuddy-linux-x64"
-      sha256 "4dd61d5e7eceae2db4452760958cd97c532d9782255bf0c71a797767bc81c253"
+      sha256 "41db5d42d0360fcad9a275ceb5b59b2215cbe51726b2b8b884930c1004d628af"
     elsif Hardware::CPU.arm?
       url "#{release_url}/portbuddy-linux-arm64"
-      sha256 "23f4d6de2f04ba5a9ad08b50cf7f3e6b46f4313eb745376471afb499ad9b0345"
+      sha256 "330dc9092a5c8a1dd0a9fb6b3d30c2feb27e09f36645396d119bf2baf937e171"
     end
   end
 
